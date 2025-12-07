@@ -28,4 +28,4 @@ RUN mkdir -p data/chroma_db data/uploads
 EXPOSE 7860
 
 # Start both API and Streamlit
-CMD uvicorn src.api:app --host 0.0.0.0 --port 8000 & streamlit run src/app.py --server.port=7860 --server.address=0.0.0.0
+CMD uvicorn src.api:app --host 0.0.0.0 --port 8000 --loop asyncio & streamlit run src/app.py --server.port=7860 --server.address=0.0.0.0
