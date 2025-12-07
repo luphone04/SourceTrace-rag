@@ -1,0 +1,40 @@
+# Core RAG
+langchain==0.3.13
+langchain-core==0.3.28
+langchain-text-splitters==0.3.4
+langchain-community==0.3.13
+langchain-openai==0.2.14
+chromadb==0.5.23
+sentence-transformers==2.7.0
+
+# API & Web
+fastapi==0.115.5
+uvicorn==0.32.1
+streamlit==1.40.2
+python-multipart==0.0.20
+requests==2.32.3
+
+# Data handling
+pydantic==2.10.3
+pydantic-settings==2.6.1
+pypdf==5.1.0
+docx2txt==0.8
+unstructured==0.16.15
+markdown==3.7
+
+# Search & Retrieval
+rank-bm25==0.2.2
+
+# Evaluation
+ragas==0.2.7
+datasets==3.2.0
+
+# LLM APIs
+openai==1.57.4
+tiktoken==0.8.0
+
+# Utilities
+python-dotenv==1.0.1
+tenacity==9.0.0
+pandas==2.2.3
+numpy==1.26.4
