@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import asyncio
 
-from config import settings
+from src.config import settings
 from src.ingestion import DocumentLoader, AdvancedChunker
 from src.retrieval import VectorStoreManager, HybridRetriever
 from src.generation import RAGChain
