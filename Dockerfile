@@ -27,5 +27,5 @@ RUN mkdir -p data/chroma_db data/uploads
 # Expose Streamlit port (Hugging Face uses 7860 by default)
 EXPOSE 7860
 
-# Start Streamlit only (no API needed for HF Spaces)
-CMD streamlit run src/app_standalone.py --server.port=7860 --server.address=0.0.0.0
+# Start both API and Streamlit
+CMD uvicorn src.api:app --host 0.0.0.0 --port 8000 --loop asyncio & streamlit run src/app.py --server.port=7860 --server.address=0.0.0.0
