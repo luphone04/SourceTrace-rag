@@ -30,7 +30,7 @@ ragas==0.2.7
 datasets==3.2.0
 
 # LLM APIs
-openai==1.57.4
+openai>=1.58.1
 tiktoken==0.8.0
 
 # Utilities
