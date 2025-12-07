@@ -24,7 +24,7 @@ Upload your docs. Ask questions like a normal human. Get answers with receipts (
 
 ---
 
-## 🛠️ The Tech (aka Why This Actually Works)
+## 🛠️ The Tech
 
 Look, we could've slapped together a basic keyword search and called it a day. But you deserve better than that.
 
@@ -41,7 +41,7 @@ But wait—what if you're looking for the exact phrase "Contract #4829"? Vector 
 **We use both.** At the same time. It's like having a bloodhound AND a detective on your case.
 
 ### 📚 The Memory: ChromaDB
-Your documents get chopped into digestible chunks, turned into mathematical vectors (yes, that's a thing), and stored in ChromaDB. Think of it as a really smart filing cabinet that actually remembers where you put stuff.
+Your documents get chopped into digestible chunks, turned into mathematical vectors, and stored in ChromaDB. Think of it as a really smart filing cabinet that actually remembers where you put stuff.
 
 ### 🎯 The Proof: Citation Tracking
 Every answer comes with receipts. We don't just tell you the answer—we show you *exactly* which part of which document we got it from. Because "trust me bro" isn't a valid source.
