@@ -54,10 +54,11 @@ class HybridRetriever:
 
         top_indices = np.argsort(bm25_scores)[::-1][:k]
 
+        # Return top k results even if scores are 0 (no exact keyword matches)
+        # This ensures BM25-only search still returns documents
         results = [
             (self.documents[i], float(bm25_scores[i]))
             for i in top_indices
-            if bm25_scores[i] > 0 
         ]
 
         return results

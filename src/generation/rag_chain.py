@@ -105,10 +105,12 @@ ANSWER (with citations):"""
         
         if not documents:
             return {
-                "answer": "I don't have any relevant context to answer this question.",
+                "answer": "I don't have any relevant context to answer this question. The search didn't find any matching documents.",
+                "question": question,
                 "sources": [],
                 "citations": [],
                 "num_sources_used": 0,
+                "num_sources_retrieved": 0,
             }
 
         context = self._format_documents(documents)
