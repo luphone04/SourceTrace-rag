@@ -1,3 +1,12 @@
+---
+title: SourceTrace - Advanced RAG System
+emoji: 🔍
+colorFrom: blue
+colorTo: purple
+sdk: docker
+pinned: false
+---
+
 # 🔍 SourceTrace - Advanced RAG System
 
 > Turn documents into answers. Every claim traced back to its source.
