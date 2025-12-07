@@ -535,8 +535,9 @@ def main():
                                              if result_a["num_sources_retrieved"] > 0 else 0)
                             st.metric("Citation Rate", f"{citation_rate_a:.1f}%")
 
-                            # Show sources
-                            with st.expander(f"View {len(result_a['sources'])} Sources"):
+                            # Show sources in a container instead of nested expander
+                            st.markdown(f"**Sources ({len(result_a['sources'])}):**")
+                            with st.container(height=300):
                                 for source in result_a["sources"]:
                                     cited = "CITED" if source["cited"] else "Not cited"
                                     st.markdown(f"**[{source['source_number']}] {cited}** - {Path(source['file']).name}")
@@ -562,8 +563,9 @@ def main():
                                              if result_b["num_sources_retrieved"] > 0 else 0)
                             st.metric("Citation Rate", f"{citation_rate_b:.1f}%")
 
-                            # Show sources
-                            with st.expander(f"View {len(result_b['sources'])} Sources"):
+                            # Show sources in a container instead of nested expander
+                            st.markdown(f"**Sources ({len(result_b['sources'])}):**")
+                            with st.container(height=300):
                                 for source in result_b["sources"]:
                                     cited = "CITED" if source["cited"] else "Not cited"
                                     st.markdown(f"**[{source['source_number']}] {cited}** - {Path(source['file']).name}")
@@ -615,7 +617,8 @@ def main():
 
                 st.success(f"Loaded {len(rows)} test questions")
 
-                with st.expander("Preview Test Questions"):
+                st.markdown("**Preview Test Questions:**")
+                with st.container(height=200):
                     for i, row in enumerate(rows[:3], 1):
                         st.markdown(f"**Q{i}:** {row.get('question', 'N/A')}")
                         st.caption(f"Ground Truth: {row.get('ground_truth', 'N/A')}")
