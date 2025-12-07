@@ -27,7 +27,7 @@ def check_api_health() -> bool:
 
 def ingest_files(files: List, chunk_size: int, chunk_overlap: int) -> Dict[str, Any]:
     """Upload and ingest files through the API."""
-    files_data = [("files", (file.name, file, file.type)) for file in files]
+    files_data = [("files", (file.name, file.getvalue(), file.type)) for file in files]
 
     response = requests.post(
         f"{API_URL}/ingest/upload",
@@ -37,8 +37,10 @@ def ingest_files(files: List, chunk_size: int, chunk_overlap: int) -> Dict[str, 
             "chunk_size": chunk_size,
             "chunk_overlap": chunk_overlap,
         },
+        timeout=120,
     )
 
+    response.raise_for_status()
     return response.json()
 
 
