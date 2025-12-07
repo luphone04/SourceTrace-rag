@@ -20,7 +20,7 @@ pydantic==2.10.3
 pydantic-settings==2.6.1
 pypdf==5.1.0
 docx2txt==0.8
-unstructured==0.16.15
+unstructured>=0.16.19
 markdown==3.7
 
 # Search & Retrieval
@@ -38,5 +38,5 @@ tiktoken==0.8.0
 python-dotenv==1.0.1
 tenacity==9.0.0
 pandas==2.2.3
-numpy==1.26.4
+numpy>=2.0.0
 supabase==2.10.0
