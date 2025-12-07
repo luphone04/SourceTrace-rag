@@ -13,6 +13,7 @@ from src.ingestion import DocumentLoader, AdvancedChunker
 from src.retrieval import VectorStoreManager, HybridRetriever
 from src.generation import RAGChain
 from src.evaluation import RAGASEvaluator
+from src.storage import get_storage
 
 # Configure logging
 logging.basicConfig(
@@ -195,18 +196,28 @@ async def ingest_upload(
     global vector_store_manager, hybrid_retriever, rag_chain, all_chunks
 
     try:
-        # Save uploaded files temporarily
+        # Upload files to Supabase and save temporarily for processing
+        storage = get_storage()
         temp_dir = Path(tempfile.mkdtemp())
         saved_files = []
 
         for file in files:
+            content = await file.read()
+
+            # Upload to Supabase storage
+            try:
+                public_url = storage.upload_file(content, file.filename)
+                logger.info(f"Uploaded {file.filename} to Supabase: {public_url}")
+            except Exception as e:
+                logger.warning(f"Failed to upload to Supabase: {e}, continuing with local processing")
+
+            # Save temporarily for processing
             file_path = temp_dir / file.filename
             with open(file_path, "wb") as f:
-                content = await file.read()
                 f.write(content)
             saved_files.append(file_path)
 
-        logger.info(f"Saved {len(saved_files)} files to {temp_dir}")
+        logger.info(f"Processed {len(saved_files)} files")
 
         # Load documents
         loader = DocumentLoader()
